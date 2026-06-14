@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интерактивный атлас мира</title>
+  <meta name="description" content="Интерактивный атлас мира с использованием Leaflet JS, поддерживающий переключение различных тематических слоев в реальном времени.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Map Container -->
+  <div id="map"></div>
+
+  <!-- Glassmorphic Layer Switcher Overlay -->
+  <div class="layer-control-panel" id="layerControlPanel">
+    <div class="panel-header">
+      <i class="fa-solid fa-layer-group panel-icon"></i>
+      <h2>Слои атласа</h2>
+    </div>
+    <div class="select-wrapper">
+      <select id="layerSelect" class="styled-select" aria-label="Выберите слой карты">
+        <option value="standard">Стандартная</option>
+        <option value="rivers">Реки и водоёмы</option>
+        <option value="climate">Климатические зоны</option>
+        <option value="minerals">Полезные ископаемые</option>
+      </select>
+      <i class="fa-solid fa-chevron-down select-chevron"></i>
+    </div>
+    <div class="panel-footer">
+      <span id="activeLayerStatus">Активен: Стандартная</span>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
